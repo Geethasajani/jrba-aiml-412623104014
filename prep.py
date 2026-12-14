@@ -21,7 +21,8 @@ def clean_customers(raw):
         df[col] = df[col].str.title()
     # R3: "Rs 1,099" -> 1099
     df["monthly_fee"] = (df["monthly_fee"].str.replace("Rs", "", regex=False)
-                         .str.replace(",", "", regex=False).str.strip().astype(int))
+                          .str.replace(",", "", regex=False).str.strip().astype(int))
+    # df["monthly_fee"].str.replace("Rs", "", regex=False).str.strip().astype(int)
     # R4: yes/no -> 1/0, drop unknown outcomes
     df["churned"] = df["churned"].str.lower().map({"yes": 1, "no": 0})
     df = df.dropna(subset=["churned"])
