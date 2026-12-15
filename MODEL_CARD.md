@@ -24,7 +24,7 @@ The balanced logistic model achieved a cross-validation F1 score of 0.527 ± 0.0
 
 ## 4. Fairness check
 
-The model achieved a recall of 0.500 for rural customers and 0.682 for urban customers. Actual churn percentages were almost equal in both groups. This difference may indicate that the model identifies rural churners less effectively. MFN should investigate possible data quality issues and other indirect factors, monitor performance across groups and improve the model before deployment.
+The model achieved a recall of 0.500 for rural customers compared to 0.682 for urban customers, even though actual churn was almost equal in both groups. Differences in outages, internet speed or cash payments may vary by area and indirectly represent location, and only 68 rural customers were included in the test data. MFN should regularly monitor recall across areas and collect more rural customer data to improve fairness and reliability.
 
 ## 5. Limitations and safe use
 
