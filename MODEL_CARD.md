@@ -13,10 +13,12 @@ The data was split into 450 training records and 150 testing records. Customer I
 ## 3. Results
 
 | Model | Accuracy | Precision | Recall | F1 |
+|---|---|---|---|---|
 | Baseline | 0.733 | 0.000 | 0.000 | 0.000 |
 | Logistic | 0.800 | 0.750 | 0.375 | 0.500 |
 | Logistic Balanced | 0.680 | 0.429 | 0.600 | 0.500 |
 | Decision Tree | 0.747 | 0.571 | 0.200 | 0.296 |
+| Leakage run (Logistic + final_bill_raised) | 0.993 | 1.000 | 0.975 | 0.987 |
 
 The balanced logistic model achieved a cross-validation F1 score of 0.527 ± 0.055.
 
