@@ -1,0 +1,11 @@
+
+# Bugs fixed in ml_utils.py
+
+| # | Function | What goes wrong | Cause in the code | Fix | How I found it |
+|---|---|---|---|---|---|
+| 1 | apply_threshold() | A probability of exactly 0.5 is incorrectly classified as 0. | Used `>` instead of `>=` to compare the probability with the threshold. | Changed `>` to `>=` so values equal to the threshold are classified as 1. | The starter pytest boundary test failed when the probability was exactly 0.5. |
+| 2 | encode_labels() | Labels like "Yes" or " no " cause a KeyError. | Used the original input directly as a dictionary key without normalizing it. | Used `v.strip().lower()` before dictionary lookup to remove extra spaces and handle mixed-case labels. | A pytest test failed with `KeyError: 'Yes'` when testing mixed-case labels. |
+| 3 | split_and_scale() | Test data influences the scaling statistics, causing data leakage. | The scaler was fitted on the complete dataset before splitting it. | Used `train_test_split` first, fitted the scaler only on `X_train`, and transformed `X_test` using the same scaler. | Identified by checking the scaler fitting order against the PDF requirements and verifying the train-test separation, with AI assistance. |
+| 4 | confusion_counts() | False positives and false negatives are counted incorrectly. | The conditions for FP and FN were swapped in the code. | Counted actual 1 and predicted 0 as a false negative (FN), and actual 0 and predicted 1 as a false positive (FP). | Identified by checking the confusion matrix conditions against the actual and predicted labels, with AI assistance. |
+| 5 | precision_recall() | A ZeroDivisionError occurs when there are no positive predictions or actual positives. | Divided by zero without checking whether the denominator was zero. | Added a check to return `0.0` when the denominator is zero. | Identified by testing cases with no positive predictions or no actual positive labels, with AI assistance. |
+| 6 | f1() | The calculated F1 score is incorrect. | Used the arithmetic mean of precision and recall instead of the harmonic mean. | Applied the correct harmonic mean formula: `2 * precision * recall / (precision + recall)`. | Identified by comparing the implementation with the correct F1 formula and checking regression test results, with AI assistance. |
