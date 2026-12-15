@@ -70,3 +70,35 @@ def test_unknown_text_needs_human():
 def test_tickets_usage_message(capsys):
     assert tickets.main([]) == 1
     assert "Usage:" in capsys.readouterr().err
+
+
+def test_utils_labels():
+    assert ml_utils.encode_labels(["Yes", " no ", "YES"]) == [1, 0, 1]
+    with pytest.raises(KeyError):
+        ml_utils.encode_labels(["maybe"])
+
+
+def test_utils_scaler_uses_training_rows():
+    X = [[float(i), float(i * i)] for i in range(40)]
+    y = [0] * 28 + [1] * 12
+    X_train = ml_utils.split_and_scale(X, y)[0]
+    assert X_train.mean(axis=0) == pytest.approx([0, 0], abs=1e-6)
+
+
+def test_utils_custom_threshold():
+    assert ml_utils.apply_threshold([0.3, 0.29], 0.3) == [1, 0]
+
+
+def test_utils_confusion_counts():
+    actual = [1, 0, 1, 1, 0, 0, 1, 0]
+    predicted = [1, 0, 0, 1, 1, 0, 0, 0]
+    assert ml_utils.confusion_counts(actual, predicted) == (3, 1, 2, 2)
+
+
+def test_utils_zero_division():
+    assert ml_utils.precision_recall([1, 1, 0], [0, 0, 0]) == (0.0, 0.0)
+
+
+def test_utils_f1():
+    assert ml_utils.f1(1.0, 0.5) == 0.667
+    assert ml_utils.f1(0, 0) == 0.0
